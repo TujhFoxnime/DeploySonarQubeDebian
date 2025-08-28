@@ -1,0 +1,22 @@
+services:
+  sonarqube:
+    image: sonarqube:latest
+    container_name: sonarqube_test
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - ./plugins:/opt/sonarqube/extensions/plugins
+      - ./cert/truststore.p12:/opt/sonarqube/conf/truststore.p12:ro
+      - ./sonar.properties:/opt/sonarqube/conf/sonar.properties:ro
+      - ./cert/sonarqube.crt:/opt/sonarqube/conf/sonarqube.crt:ro
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_logs:/opt/sonarqube/logs
+    environment:
+      - SONAR_WEB_JAVAADDITIONALOPTS=-Djavax.net.ssl.trustStore=/opt/sonarqube/conf/truststore.p12 -Djavax.net.ssl.trustStorePassword=$TRUSTSTORE_PASS
+      - SONAR_CE_JAVAADDITIONALOPTS=-Djavax.net.ssl.trustStore=/opt/sonarqube/conf/truststore.p12 -Djavax.net.ssl.trustStorePassword=$TRUSTSTORE_PASS
+
+volumes:
+  sonarqube_data:
+  sonarqube_logs:
+  sonarqube_extensions:
+

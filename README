@@ -1,0 +1,230 @@
+Этот проект предназначен для тестового запуска статического анализатора кода SonarQube, в котором находятся скрипты для удобной настройки веб-сервиса.
+
+1) Для начала работы нужно перейти в директорию проекта (sonar_proj). Для запуска сервиса из терминала необходимо установить необходимые модули и компоненты - для этого нужно запустить скрипт  относительно директории проекта, выполнив команду: bash tools/install4.sh
+
+2) После успешной установки компонентов можно приступать к запуску SonarQube. Для этого выполнить команду в директории sonar_proj:  bash start_sonarqube.sh
+
+!! При первом запуске SonarQube выдаст предупреждение, которое появляется при локальной установке плагинов для ЯП, изначально не встроенных в сервис !!
+
+Выполненный скрипт выдаст сообщение, по какому адресу будет расположен веб-сервис.
+
+
+3) После успешного выполнения скрипта необходимо в браузере в поисковой строке перейти по адресу https://localhost. Необходимо авторизоваться.
+
+Изначально SonarQube для авторизации предлагает универсального пользователя с логином=admin и паролем=admin
+
+После ввода дефолтных логина и пароля нужно будет обязательно сменить пароль на свой, который нужно будет запомнить. Логин=admin изменить нельзя.
+
+
+4) После авторизации необходимо кликнуть по иконке вашего пользователя, далее - MyAccount -> Security . Будет предложено сгенерировать токен с соответствующими параметрами. (В дальнейшем токен будет являться Вашим универсальным ключом для отправки файлов проекта без логинов и паролей). Этот токен доступен в читаемом виде только при создании. Вам необходимо его скопировать и перенести в файл .env, находящийся в sonar_proj/run_lang_sh/ .
+
+5) Далее необходимо создать (в рамках тестирования) локальный проект в веб-сервисе Projects -> Create a local project . Вводятся ваши имена проекта и ключ проекта - ключ проекта будет так же доступен в профиле - его нужно запомнить (он будет использоваться как еще один ключ, но для перенаправления Ваших исходных файлов проекта для анализа). 
+
+6) Конкретно в этом проекте настроены 4 языка программирования: Java, C#, Perl и Bash.
+
+!!! (Примеры с проектами для анализа (OpenSource) лежать в sonar_proj/projects_4lang/)
+(где bash_proj для Bash, dvcharp-api для C#, perl_proj для Perl, TicTacToe для Java)
+!!!
+
+7) После создания проекта на веб-сервисе нужно запустить скрипт, предназначенный для настройки отправляемых Вами файлов на анализ. Нужно выполнить в директории sonar_proj: bash select_lang.sh
+
+- Вам будут предложены доступные настроенные языки программирования:
+Вводить имя ЯП нужно так, как указано в сообщении терминала.
+- Далее: необходимо указать Project-Key, который Вы создавали при создании локального проекта.
+- Далее, в зависимости от ЯП, нужно будет указать путь к файлам (либо к исходным, либо и к исходным, и к бинарным), которые вы хотите проанализировать (именно путь, без указания имён файлов). Если у Вас несколько директорий - вводите их через запятую вот так: "/home/user/путь/1, /home/user/путь/2, /home/user/путь/3" (для бинарных и исходных одинаковый ввод).
+
+
+
+
+
+...........Пример..........(bash select_lang.sh)..........................
+
+user@user-MACHD-WXX9:~/sonar_proj$ bash select_lang.sh 
+Настроенные языки программирования: Java, C#, Perl, Bash.
+Введите язык программирования для запуска Sonarqube: Perl
+Запущен скрипт для анализа языка Perl...
+Введите project_key проекта: perl
+Введите путь к исходным файлам проекта для анализа (относительный или абсолютный): /home/user/sonar_proj/projects_4lang/perl_proj/fusioninventory-agent
+Используем truststore:
+Keystore type: PKCS12
+Keystore provider: SUN
+
+Your keystore contains 1 entry
+
+1, 24 авг. 2025 г., PrivateKeyEntry, 
+Certificate fingerprint (SHA-256): 24:2A:39:30:05:39:FF:09:17:87:6C:F6:CC:FB:0A:29:CC:2B:D0:70:6A:8E:93:11:9F:05:3B:A1:1F:32:C4:01
+
+[INFO]  Bootstrapper: Unable to read "package.json" file
+[INFO]  Bootstrapper: Platform: linux x64
+[INFO]  Bootstrapper: Server URL: http://localhost:9000
+[INFO]  Bootstrapper: Version: 4.3.0
+[INFO]  Bootstrapper: SonarQube server version: 25.8.0
+[INFO]  Bootstrapper: JRE provisioning is supported
+[INFO]  Bootstrapper: Using JRE from the cache
+[INFO]  ScannerEngine: Starting SonarScanner Engine...
+[INFO]  ScannerEngine: Java 17.0.13 Eclipse Adoptium (64-bit)
+[INFO]  ScannerEngine: Load global settings
+[INFO]  ScannerEngine: Load global settings (done) | time=76ms
+[INFO]  ScannerEngine: Server id: 147B411E-AZjWBx5RcSG8edDcNUSv
+[INFO]  ScannerEngine: Loading required plugins
+[INFO]  ScannerEngine: Load plugins index
+[INFO]  ScannerEngine: Load plugins index (done) | time=26ms
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=51ms
+[INFO]  ScannerEngine: Process project properties
+[INFO]  ScannerEngine: Process project properties (done) | time=16ms
+[INFO]  ScannerEngine: Project key: perl
+[INFO]  ScannerEngine: Base dir: /home/user/sonar_proj
+[INFO]  ScannerEngine: Working dir: /home/user/sonar_proj/.scannerwork
+[INFO]  ScannerEngine: Load project settings for component key: 'perl'
+[INFO]  ScannerEngine: Load project settings for component key: 'perl' (done) | time=25ms
+[INFO]  ScannerEngine: Load quality profiles
+[INFO]  ScannerEngine: Load quality profiles (done) | time=125ms
+[WARN]  ScannerEngine: SCM provider autodetection failed. Please use "sonar.scm.provider" to define SCM of your project, or disable the SCM Sensor in the project settings.
+[INFO]  ScannerEngine: Load active rules
+[INFO]  ScannerEngine: Load active rules (done) | time=576ms
+[INFO]  ScannerEngine: Load analysis cache
+[INFO]  ScannerEngine: Load analysis cache (404) | time=9ms
+[INFO]  ScannerEngine: Preprocessing files...
+[WARN]  ScannerEngine: File '/home/user/sonar_proj/projects_4lang/perl_proj/fusioninventory-agent/.git/objects/pack/pack-8a812ac1861cadb01ab08f55d574fb85d6c28adb.pack' is bigger than 20MB and as consequence is removed from the analysis scope.
+[INFO]  ScannerEngine: 6 languages detected in 1635 preprocessed files (done) | time=436ms
+[INFO]  ScannerEngine: 0 files ignored because of inclusion/exclusion patterns
+[INFO]  ScannerEngine: Loading plugins for detected languages
+[INFO]  ScannerEngine: Load/download plugins
+[INFO]  ScannerEngine: Load/download plugins (done) | time=19ms
+[INFO]  ScannerEngine: Load project repositories
+[INFO]  ScannerEngine: Load project repositories (done) | time=87ms
+[INFO]  ScannerEngine: Indexing files...
+[INFO]  ScannerEngine: Project configuration:
+[INFO]  ScannerEngine:   Excluded sources: node_modules/**, bower_components/**, jspm_packages/**, typings/**, lib-cov/**
+[INFO]  ScannerEngine: 1635 files indexed (done) | time=456ms
+[INFO]  ScannerEngine: Quality profile for css: Sonar way
+[INFO]  ScannerEngine: Quality profile for json: Sonar way
+[INFO]  ScannerEngine: Quality profile for php: Sonar way
+[INFO]  ScannerEngine: Quality profile for py: Sonar way
+[INFO]  ScannerEngine: Quality profile for xml: Sonar way
+[INFO]  ScannerEngine: Quality profile for yaml: Sonar way
+[INFO]  ScannerEngine: ------------- Run sensors on module perl
+[INFO]  ScannerEngine: Load metrics repository
+[INFO]  ScannerEngine: Load metrics repository (done) | time=41ms
+[INFO]  ScannerEngine: Sensor Python Sensor [python]
+[WARN]  ScannerEngine: Your code is analyzed as compatible with all Python 3 versions by default. You can get a more precise analysis by setting the exact Python version in your configuration via the parameter "sonar.python.version"
+[INFO]  ScannerEngine: Starting global symbols computation
+[INFO]  ScannerEngine: 1 source file to be analyzed
+[INFO]  ScannerEngine: 1/1 source file has been analyzed
+[INFO]  ScannerEngine: Finished step global symbols computation in 299ms
+[INFO]  ScannerEngine: Starting rules execution
+[INFO]  ScannerEngine: 1 source file to be analyzed
+[INFO]  ScannerEngine: 1/1 source file has been analyzed
+[INFO]  ScannerEngine: Finished step rules execution in 434ms
+[INFO]  ScannerEngine: The Python analyzer was able to leverage cached data from previous analyses for 0 out of 1 files. These files were not parsed.
+[INFO]  ScannerEngine: Sensor Python Sensor [python] (done) | time=788ms
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python]
+[INFO]  ScannerEngine: Sensor Cobertura Sensor for Python coverage [python] (done) | time=73ms
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python]
+[INFO]  ScannerEngine: Sensor PythonXUnitSensor [python] (done) | time=21ms
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python]
+[INFO]  ScannerEngine: Sensor Python Dependency Sensor [python] (done) | time=5ms
+[INFO]  ScannerEngine: Sensor HTML [web]
+[INFO]  ScannerEngine: Sensor HTML [web] (done) | time=23ms
+[INFO]  ScannerEngine: Sensor XML Sensor [xml]
+[INFO]  ScannerEngine: 19 source files to be analyzed
+[INFO]  ScannerEngine: 19/19 source files have been analyzed
+[INFO]  ScannerEngine: Sensor XML Sensor [xml] (done) | time=717ms
+[INFO]  ScannerEngine: Sensor JaCoCo XML Report Importer [jacoco]
+[INFO]  ScannerEngine: 'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+[INFO]  ScannerEngine: No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+[INFO]  ScannerEngine: Sensor JaCoCo XML Report Importer [jacoco] (done) | time=2ms
+[INFO]  ScannerEngine: Sensor PHP sensor [php]
+[INFO]  ScannerEngine: Starting PHP symbol indexer
+[INFO]  ScannerEngine: 1 source file to be analyzed
+[INFO]  ScannerEngine: 1/1 source file has been analyzed
+[INFO]  ScannerEngine: Cached information of global symbols will be used for 0 out of 1 files. Global symbols were recomputed for the remaining files.
+[INFO]  ScannerEngine: Starting PHP rules
+[INFO]  ScannerEngine: 1 source file to be analyzed
+[INFO]  ScannerEngine: 1/1 source file has been analyzed
+[INFO]  ScannerEngine: The PHP analyzer was able to leverage cached data from previous analyses for 0 out of 1 files. These files were not parsed.
+[INFO]  ScannerEngine: Sensor PHP sensor [php] (done) | time=234ms
+[INFO]  ScannerEngine: Sensor Analyzer for "php.ini" files [php]
+[INFO]  ScannerEngine: Sensor Analyzer for "php.ini" files [php] (done) | time=14ms
+[INFO]  ScannerEngine: Sensor PHPUnit report sensor [php]
+[INFO]  ScannerEngine: No PHPUnit tests reports provided (see 'sonar.php.tests.reportPath' property)
+[INFO]  ScannerEngine: No PHPUnit coverage reports provided (see 'sonar.php.coverage.reportPaths' property)
+[INFO]  ScannerEngine: Sensor PHPUnit report sensor [php] (done) | time=2ms
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor IaC CloudFormation Sensor [iac] (done) | time=31ms
+[INFO]  ScannerEngine: Sensor IaC Kubernetes Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be parsed
+[INFO]  ScannerEngine: 0/0 source files have been parsed
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: 0 source files to be checked
+[INFO]  ScannerEngine: 0/0 source files have been checked
+[INFO]  ScannerEngine: Sensor IaC Kubernetes Sensor [iac] (done) | time=86ms
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor IaC Docker Sensor [iac] (done) | time=76ms
+[INFO]  ScannerEngine: Sensor IaC AzureResourceManager Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor IaC AzureResourceManager Sensor [iac] (done) | time=36ms
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac]
+[INFO]  ScannerEngine: 0 source files to be analyzed
+[INFO]  ScannerEngine: 0/0 source files have been analyzed
+[INFO]  ScannerEngine: Sensor Java Config Sensor [iac] (done) | time=17ms
+[INFO]  ScannerEngine: Sensor JavaScript inside YAML analysis [javascript]
+[INFO]  ScannerEngine: No input files found for analysis
+[INFO]  ScannerEngine: Hit the cache for 0 out of 0
+[INFO]  ScannerEngine: Miss the cache for 0 out of 0
+[INFO]  ScannerEngine: Sensor JavaScript inside YAML analysis [javascript] (done) | time=23ms
+[INFO]  ScannerEngine: Sensor CSS Rules [javascript]
+[INFO]  ScannerEngine: Detected os: Linux arch: amd64 alpine: false. Platform: LINUX_X64
+[INFO]  ScannerEngine: Deploy location /home/user/.sonar/js/node-runtime, tagetRuntime: /home/user/.sonar/js/node-runtime/node,  version: /home/user/.sonar/js/node-runtime/version.txt
+[INFO]  ScannerEngine: Using embedded Node.js runtime.
+[INFO]  ScannerEngine: Using Node.js executable: '/home/user/.sonar/js/node-runtime/node'.
+[INFO]  ScannerEngine: Memory configuration: OS (15790 MB), Node.js (4144 MB).
+[INFO]  ScannerEngine: WebSocket client connected on /ws
+[INFO]  ScannerEngine: 1 source file to be analyzed
+[INFO]  ScannerEngine: 1/1 source file has been analyzed
+[INFO]  ScannerEngine: Hit the cache for 0 out of 0
+[INFO]  ScannerEngine: Miss the cache for 0 out of 0
+[INFO]  ScannerEngine: Sensor CSS Rules [javascript] (done) | time=3307ms
+[INFO]  ScannerEngine: Sensor CSS Metrics [javascript]
+[INFO]  ScannerEngine: Sensor CSS Metrics [javascript] (done) | time=8ms
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text]
+[INFO]  ScannerEngine: Available processors: 8
+[INFO]  ScannerEngine: Using 8 threads for analysis.
+[INFO]  ScannerEngine: The property "sonar.tests" is not set. To improve the analysis accuracy, we categorize a file as a test file if any of the following is true:
+  * The filename starts with "test"
+  * The filename contains "test." or "tests."
+  * Any directory in the file path is named: "doc", "docs", "test" or "tests"
+  * Any directory in the file path has a name ending in "test" or "tests"
+
+[INFO]  ScannerEngine: Start fetching files for the text and secrets analysis
+[INFO]  ScannerEngine: Using Git CLI to retrieve untracked files
+[WARN]  ScannerEngine: Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+[INFO]  ScannerEngine: Starting the text and secrets analysis
+[INFO]  ScannerEngine: 25 source files to be analyzed for the text and secrets analysis
+[INFO]  ScannerEngine: 25/25 source files have been analyzed for the text and secrets analysis
+[INFO]  ScannerEngine: Sensor TextAndSecretsSensor [text] (done) | time=614ms
+[INFO]  ScannerEngine: ------------- Run sensors on project
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor
+[INFO]  ScannerEngine: Sensor Zero Coverage Sensor (done) | time=17ms
+[INFO]  ScannerEngine: ------------- Gather SCA dependencies on project
+[INFO]  ScannerEngine: Dependency analysis skipped
+[INFO]  ScannerEngine: SCM Publisher No SCM system was detected. You can use the 'sonar.scm.provider' property to explicitly specify it.
+[INFO]  ScannerEngine: CPD Executor Calculating CPD for 2 files
+[INFO]  ScannerEngine: CPD Executor CPD calculation finished (done) | time=5ms
+[INFO]  ScannerEngine: Analysis report generated in 112ms, dir size=1.0 MB
+[INFO]  ScannerEngine: Analysis report compressed in 44ms, zip size=205.3 kB
+[INFO]  ScannerEngine: Analysis report uploaded in 85ms
+[INFO]  ScannerEngine: ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=perl
+[INFO]  ScannerEngine: Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+[INFO]  ScannerEngine: More about the report processing at http://localhost:9000/api/ce/task?id=dc5d2ba0-74e9-42d8-b5d2-8b324812d699
+[INFO]  ScannerEngine: Analysis total time: 9.917 s
+[INFO]  ScannerEngine: SonarScanner Engine completed successfully
+user@user-MACHD-WXX9:~/sonar_proj$ 
+
